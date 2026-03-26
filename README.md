@@ -46,3 +46,20 @@ cat test.txt   # original text restored
 | 1000 zeros | 99.7% smaller |
 
 RLE only compresses well with long runs of identical bytes. Random or short-run data may expand.
+
+## Supported Files
+
+**Works well:**
+- `.bmp` - uncompressed images
+- `.raw` - camera sensor data
+- `.sav` - game save files with padding
+- `.bin` - ROM dumps, disk images
+- Files with lots of zeros or repeated bytes
+
+**Does not work:**
+- `.txt` - text files
+- `.jpg`, `.png`, `.mp4`, `.mp3` - already compressed
+- `.zip`, `.rar`, `.7z` - archives
+- `.exe`, `.dll` - executables
+
+RLE is best for files with long runs of identical bytes like sparse files, blank areas in images, or uninitialized data.
